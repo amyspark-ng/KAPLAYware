@@ -10,4 +10,7 @@ export default defineConfig({
 		// disable this for low bundle sizes
 		sourcemap: true,
 	},
+	define: {
+		"import.meta.env.MODULE": JSON.stringify(process.env.MODULE),
+	},
 });

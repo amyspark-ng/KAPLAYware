@@ -1,21 +1,93 @@
-import CONFIG from "./config.ts";
+import GLOBAL_STATE from "./globalstate.ts";
 import k from "./kaplay.ts";
 import Microgame from "../microgames/src/core/types/microgame.ts";
+import { createAuthorsLoader, fetchAuthors } from "../microgames/src/core/functions/fetchAuthors.ts";
+import { createMicrogameLoader, fetchMicrogame } from "../microgames/src/core/functions/fetchMicrogame.ts";
+import { Author } from "../microgames/src/core/types/author.ts";
+import { loadMicrogame, loadMicrogameIcon } from "../microgames/src/core/functions/loadMicrogame.ts";
+import { getGameKey } from "../microgames/src/utils.ts";
 
+// # LOADING CURSOR #
+k.loadCursor("sprites/cursors.png");
+
+// # LOADING THE ASSETS#
 k.loadRoot("./"); // A good idea for Itch.io publishing later
-k.loadSprite("bean", "sprites/bean.png");
-k.loadJSON("authors_metadata", "../microgames/authors_metadata.json");
+k.loadBitmapFont("happy", "fonts/happy.png", 28, 37);
+k.loadBitmapFont("happy-o", "fonts/happy-o.png", 36, 45);
 
-// get all the microgames
-const modules = import.meta.glob<{ default: Microgame; }>(
-	"../microgames/authors/**/**/main.js",
-	{ eager: true },
-);
+// bomb
+k.loadSprite("bomb", "sprites/bomb/bomb.png");
+k.loadSprite("bomb-cord-start", "sprites/bomb/cord-start.png");
+k.loadSprite("bomb-cord", "sprites/bomb/cord.png");
+k.loadSprite("bomb-fuse", "sprites/bomb/fuse.png");
+k.loadSprite("bomb-cord-tip", "sprites/bomb/cord-tip.png", {
+	sliceX: 7,
+	sliceY: 1,
+	anims: {
+		"a": {
+			from: 0,
+			to: 6,
+			speed: 25,
+		},
+	},
+});
 
-k.load(Promise.all(
-	Object.values(modules).map((m) => {
-		const microgame = m.default;
-		// microgame.load()
-		CONFIG.microgames.push(microgame);
-	}),
-));
+k.loadSound("bomb-tick", "sounds/bomb/tick.ogg");
+k.loadSound("bomb-explosion", "sounds/bomb/explosion.ogg");
+k.loadSound("bomb-extinguish", "sounds/bomb/extinguish.ogg");
+k.loadSound("bomb-flower", "sounds/bomb/flower.ogg");
+k.loadSound("bomb-sizzling", "sounds/bomb/sizzling.ogg");
+
+// fetch the info for every microgame (runs main.ts, NOT load()), then load only the selected one
+await k.load((async () => {
+	try {
+		GLOBAL_STATE.authors = await fetchAuthors(createAuthorsLoader() as Record<string, Author>);
+
+		const loaders = createMicrogameLoader();
+
+		const results = await Promise.allSettled(
+			Object.keys(loaders).map((path) => fetchMicrogame(path, loaders)),
+		);
+
+		const foundMicrogames: Microgame[] = [];
+		for (const result of results) {
+			if (result.status == "rejected") {
+				console.error("KAPLAYWARE: failed to import a game", result.reason);
+				continue;
+			}
+			const microgame = result.value;
+			await loadMicrogameIcon(k, microgame);
+			foundMicrogames.push(microgame);
+		}
+
+		// stable order, independent of which import finished first
+		foundMicrogames.sort((a, b) => getGameKey(a).localeCompare(getGameKey(b)));
+
+		// duplicate check, since keys come from the files and not from the folders
+		const seen = new Set<string>();
+		for (const game of foundMicrogames) {
+			const key = getGameKey(game);
+			if (seen.has(key)) throw new Error(`KAPLAYWARE: duplicate game key "${key}"`);
+			seen.add(key);
+		}
+
+		// pushes all
+		GLOBAL_STATE.microgames.push(...foundMicrogames);
+		// get a list of merged of all the ones that are enabled and unlocked
+
+		await Promise.all(foundMicrogames.map(async (microgame) => {
+			const gameKey = getGameKey(microgame);
+			try {
+				await loadMicrogame(k, microgame);
+				GLOBAL_STATE.loadedMicrogames.push(gameKey);
+			}
+			catch (error) {
+				throw new Error(`KAPLAYWARE: Error loading microgame: ${gameKey} cause: ${error}`);
+			}
+		}));
+	}
+	catch (e) {
+		console.error("KAPLAYWARE: discovery failed", e);
+		throw e;
+	}
+})());

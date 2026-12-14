@@ -1,11 +1,19 @@
-import CONFIG from "./config.ts";
 import k from "./kaplay.ts";
 import "./load.ts";
-// import createMicroScene from "../microgames/functions/core/micro_scene.ts";
+import "./scenes/game.ts";
+
+// TODO: when exporting, will have to do the thing about putting MODULE: "GAME"
+
+k.setLayers([
+	"microgame",
+	"game",
+	"cursor",
+], "game");
+
+k.setCursor("none");
+k.setVolume(1);
 
 k.onLoad(() => {
-	const authors = k.getAsset("authors_metadata")?.data;
-	k.debug.log(authors);
-	k.debug.log(CONFIG.microgames[0]);
-	// const microScene = createMicroScene(k, 800, 600);
+	k.createCursor();
+	k.go("game");
 });

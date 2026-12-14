@@ -3,13 +3,15 @@
 	"type": "module",
 	"scripts": {
 		"build": "vite build",
-		"dev": "vite",
+		"dev": "node scripts/dev.js",
 		"preview": "vite preview",
 		"zip": "npm run build && mkdir -p dist && zip -r dist/game.zip dist -x \"**/.DS_Store\"",
 		"check": "tsc"
 	},
 	"dependencies": {
-		"kaplay": "github:kaplayjs/kaplay#master"
+		"@kaplayjs/crew": "^2.1.0",
+		"kaplay": "github:kaplayjs/kaplay#soundchannels",
+		"qdollar-super-quick-recognizer": "^1.0.0"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.6",
