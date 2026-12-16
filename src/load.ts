@@ -15,6 +15,8 @@ k.loadRoot("./"); // A good idea for Itch.io publishing later
 k.loadBitmapFont("happy", "fonts/happy.png", 28, 37);
 k.loadBitmapFont("happy-o", "fonts/happy-o.png", 36, 45);
 
+k.loadCrew("sprite", "heart", "@heart");
+
 // bomb
 k.loadSprite("bomb", "sprites/bomb/bomb.png");
 k.loadSprite("bomb-cord-start", "sprites/bomb/cord-start.png");
@@ -37,6 +39,11 @@ k.loadSound("bomb-explosion", "sounds/bomb/explosion.ogg");
 k.loadSound("bomb-extinguish", "sounds/bomb/extinguish.ogg");
 k.loadSound("bomb-flower", "sounds/bomb/flower.ogg");
 k.loadSound("bomb-sizzling", "sounds/bomb/sizzling.ogg");
+
+k.loadMusic("jingle-prep", "sounds/jingles/prep.ogg");
+k.loadMusic("jingle-win", "sounds/jingles/win.ogg");
+k.loadMusic("jingle-lose", "sounds/jingles/loss.ogg");
+k.loadMusic("jingle-speed", "sounds/jingles/speedUp.ogg");
 
 // fetch the info for every microgame (runs main.ts, NOT load()), then load only the selected one
 await k.load((async () => {
