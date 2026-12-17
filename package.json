@@ -5,7 +5,7 @@
 		"build": "vite build",
 		"dev": "node scripts/dev.js",
 		"preview": "vite preview",
-		"zip": "npm run build && mkdir -p dist && zip -r dist/game.zip dist -x \"**/.DS_Store\"",
+		"zip": "node scripts/zip.js",
 		"check": "tsc"
 	},
 	"dependencies": {

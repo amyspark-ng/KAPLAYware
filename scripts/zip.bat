@@ -1,0 +1,2 @@
+del /q build.zip & npm run build & robocopy microgames/authors dist/microgames/authors /E /XF *.ts *.js & robocopy microgames/public/shared dist/microgames/public/shared /E & cd dist & 7z a ..\build.zip * & cd .. & start https://www.newgrounds.com/projects/games/8336215/details && exit
+@REM TODO: figure out how to do multiple lines and make it stop if any of them fails

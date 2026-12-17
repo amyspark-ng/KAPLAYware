@@ -21,6 +21,7 @@ k.scene("game", () => {
 	const microAct = createMicroAct(k, microScene);
 	const microDirector = createMicroDirector(k, GLOBAL_STATE.microgames, 1);
 
+	// TODO: add the input prompt, add keyboard
 	function dispatch(event: GameEvent) {
 		state = nextState(state, event, microDirector);
 
@@ -71,13 +72,12 @@ k.scene("game", () => {
 					microAct.paused = true;
 					microAct.channel.clearAll(); // get rid of all sounds
 					dispatch({ type: "microgame_done", result });
-
-					if (result == "win") microDirector.score++;
 				});
 
 				break;
 
 			case "win":
+				microDirector.win();
 				// create the transition
 				winTrans(microDirector).onEnd((ctx) => {
 					microAct.paused = false;
@@ -88,7 +88,7 @@ k.scene("game", () => {
 				break;
 
 			case "lose":
-				microDirector.lives--;
+				microDirector.lose();
 				// create the transition
 				loseTrans(microDirector).onEnd((ctx) => {
 					microAct.paused = false;
@@ -106,11 +106,15 @@ k.scene("game", () => {
 					ctx.destroy();
 					dispatch({ type: "transition_done" });
 				});
+
+				break;
+
 			case "gameover":
 				gameoverTrans(microDirector);
 				k.onButtonPress("accept", () => {
 					k.go("game");
 				});
+
 				break;
 		}
 	}

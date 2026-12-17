@@ -9,6 +9,7 @@ export default defineConfig({
 	build: {
 		// disable this for low bundle sizes
 		sourcemap: true,
+		outDir: "dist",
 	},
 	define: {
 		"import.meta.env.MODULE": JSON.stringify(process.env.MODULE),

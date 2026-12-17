@@ -7,11 +7,12 @@ import { Author } from "../microgames/src/core/types/author.ts";
 import { loadMicrogame, loadMicrogameIcon } from "../microgames/src/core/functions/loadMicrogame.ts";
 import { getGameKey } from "../microgames/src/utils.ts";
 
+// # LOADING THE ASSETS#
+k.loadRoot("./"); // A good idea for Itch.io publishing later
+
 // # LOADING CURSOR #
 k.loadCursor("sprites/cursors.png");
 
-// # LOADING THE ASSETS#
-k.loadRoot("./"); // A good idea for Itch.io publishing later
 k.loadBitmapFont("happy", "fonts/happy.png", 28, 37);
 k.loadBitmapFont("happy-o", "fonts/happy-o.png", 36, 45);
 

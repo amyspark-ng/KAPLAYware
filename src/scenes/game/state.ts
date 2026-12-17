@@ -30,34 +30,26 @@ export function nextState(
 
 		case "playing":
 			if (event.type === "microgame_done") {
-				return event.result === "win"
-					? "win"
-					: "lose";
+				return event.result;
 			}
 			break;
 
 		case "win":
 			if (event.type === "transition_done") {
-				return microDirector.shouldSpeedUp
-					? "speedup"
-					: "prep";
+				if (microDirector.shouldSpeedUp) return "speedup";
+				else return "prep";
 			}
 			break;
 
 		case "speedup":
-			if (event.type === "transition_done") {
-				return "prep";
-			}
+			if (event.type === "transition_done") return "prep";
 			break;
 
 		case "lose":
 			if (event.type === "transition_done") {
-				return microDirector.lives <= 0
-					? "gameover"
-					// TODO: move to a check in microdirector
-					: microDirector.shouldSpeedUp
-					? "speedup"
-					: "prep";
+				if (microDirector.shouldSpeedUp) return "speedup";
+				else if (microDirector.lives <= 0) return "gameover";
+				else return "prep";
 			}
 			break;
 	}
