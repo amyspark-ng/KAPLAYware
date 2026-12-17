@@ -6,6 +6,10 @@ import { createMicrogameLoader, fetchMicrogame } from "../microgames/src/core/fu
 import { Author } from "../microgames/src/core/types/author.ts";
 import { loadMicrogame, loadMicrogameIcon } from "../microgames/src/core/functions/loadMicrogame.ts";
 import { getGameKey } from "../microgames/src/utils.ts";
+import { getLoadingRoot, IS_TESTER, set_IS_TESTER } from "../microgames/src/paths.ts";
+
+// set the IS_TESTER so it loads as PROD
+set_IS_TESTER(false);
 
 // # LOADING THE ASSETS#
 k.loadRoot("./"); // A good idea for Itch.io publishing later

@@ -4,6 +4,10 @@ import { GameSave } from "./types/gamesave.ts";
 
 export const GLOBAL_STATE = {
 	/**
+	 * The current version of the game
+	 */
+	version: "1.0.0" as string,
+	/**
 	 * Game keys of all the microgames that are loaded
 	 */
 	loadedMicrogames: [] as string[],

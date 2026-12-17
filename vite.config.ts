@@ -11,7 +11,4 @@ export default defineConfig({
 		sourcemap: true,
 		outDir: "dist",
 	},
-	define: {
-		"import.meta.env.MODULE": JSON.stringify(process.env.MODULE),
-	},
 });

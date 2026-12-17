@@ -5,7 +5,8 @@
 		"build": "vite build",
 		"dev": "node scripts/dev.js",
 		"preview": "vite preview",
-		"zip": "node scripts/zip.js",
+		"zip": "scripts\\zip.bat",
+		"publish": "scripts\\publish.bat",
 		"check": "tsc"
 	},
 	"dependencies": {

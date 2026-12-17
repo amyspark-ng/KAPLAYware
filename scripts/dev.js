@@ -5,6 +5,5 @@ spawn("vite", [], {
 	stdio: "inherit",
 	env: {
 		...process.env,
-		MODULE: "GAME",
 	},
 });
