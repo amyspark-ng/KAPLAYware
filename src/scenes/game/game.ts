@@ -12,6 +12,8 @@ import { winTrans } from "./transitions/win.ts";
 import { loseTrans } from "./transitions/lose.ts";
 import { speedTrans } from "./transitions/speedup.ts";
 import { gameoverTrans } from "./transitions/gameover.ts";
+import { createPauseScreen } from "./pause.ts";
+import { Transition } from "./transitions/createTransition.ts";
 
 k.scene("game", () => {
 	let state: GameState = "idle"; // starts at "idle", gets checked and goes to "prep"
@@ -20,6 +22,8 @@ k.scene("game", () => {
 	const microScene = createMicroScene(k);
 	const microAct = createMicroAct(k, microScene);
 	const microDirector = createMicroDirector(k, GLOBAL_STATE.microgames, 1);
+	const pauseScreen = createPauseScreen(microAct);
+	let currentTransition: Transition;
 
 	// TODO: add the input prompt, add keyboard
 	function dispatch(event: GameEvent) {
@@ -42,7 +46,8 @@ k.scene("game", () => {
 				microAct.paused = true;
 
 				// create the transition
-				prepTrans(microDirector, currentGame).onEnd((ctx) => {
+				currentTransition = prepTrans(microDirector, currentGame);
+				currentTransition.onEnd((ctx) => {
 					microAct.paused = false;
 					dispatch({ type: "transition_done" });
 					ctx.destroy();
@@ -55,8 +60,6 @@ k.scene("game", () => {
 
 				let timeOver = false;
 				microAct.root.onUpdate(() => {
-					if (microDirector.finished) return;
-
 					if (microDirector.timeLeft > 0) {
 						microDirector.timeLeft = Math.max(0, microDirector.timeLeft - microAct.ctx.dt());
 					}
@@ -79,7 +82,8 @@ k.scene("game", () => {
 			case "win":
 				microDirector.win();
 				// create the transition
-				winTrans(microDirector).onEnd((ctx) => {
+				currentTransition = winTrans(microDirector);
+				currentTransition.onEnd((ctx) => {
 					microAct.paused = false;
 					ctx.destroy();
 					dispatch({ type: "transition_done" });
@@ -90,7 +94,8 @@ k.scene("game", () => {
 			case "lose":
 				microDirector.lose();
 				// create the transition
-				loseTrans(microDirector).onEnd((ctx) => {
+				currentTransition = loseTrans(microDirector);
+				currentTransition.onEnd((ctx) => {
 					microAct.paused = false;
 					ctx.destroy();
 					dispatch({ type: "transition_done" });
@@ -101,7 +106,8 @@ k.scene("game", () => {
 			case "speedup":
 				microDirector.speedUp();
 
-				speedTrans(microDirector).onEnd((ctx) => {
+				currentTransition = speedTrans(microDirector);
+				currentTransition.onEnd((ctx) => {
 					microAct.paused = false;
 					ctx.destroy();
 					dispatch({ type: "transition_done" });
@@ -110,18 +116,26 @@ k.scene("game", () => {
 				break;
 
 			case "gameover":
-				gameoverTrans(microDirector);
-				k.onButtonPress("accept", () => {
-					k.go("game");
-				});
-
+				currentTransition = gameoverTrans(microDirector, () => k.go("game"), () => k.go("menu"));
 				break;
 		}
 	}
 
 	dispatch({ type: "start" });
 
-	k.onUpdate(() => {
-		if (k.isButtonPressed("return")) microAct.paused = !microAct.paused;
+	k.onButtonPress("return", () => {
+		if (microDirector.lives == 0) return;
+		pauseScreen.active = !pauseScreen.active;
+		if (state == "playing") microAct.paused = pauseScreen.active;
+		else currentTransition.paused = pauseScreen.active;
+
+		pauseScreen.resume = () => {
+			if (state == "playing") microAct.paused = pauseScreen.active;
+			else currentTransition.paused = pauseScreen.active;
+		};
+
+		pauseScreen.exit = () => {
+			k.go("menu");
+		};
 	});
 });

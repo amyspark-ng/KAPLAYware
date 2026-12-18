@@ -1,6 +1,8 @@
 import k from "./kaplay.ts";
 import "./load.ts";
 import "./scenes/game/game.ts";
+import "./scenes/menu/menu.ts";
+import "./scenes/options/options.ts";
 
 k.setLayers([
 	"microgame",
@@ -13,5 +15,5 @@ k.setVolume(1);
 
 k.onLoad(() => {
 	k.createCursor();
-	k.go("game");
+	k.go("menu");
 });

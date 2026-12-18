@@ -38,6 +38,58 @@ k.loadSprite("bomb-cord-tip", "sprites/bomb/cord-tip.png", {
 		},
 	},
 });
+k.loadSprite("clock", "sprites/clock.png");
+k.loadSprite("inputpromptcircle", "sprites/inputprompts/circle.png");
+k.loadSpriteAtlas("sprites/inputprompts/inputprompts.png", {
+	"arrowkeys": {
+		"x": 0,
+		"y": 0,
+		"sliceX": 1,
+		"sliceY": 1,
+		"width": 208,
+		"height": 224,
+	},
+	"keysspace": {
+		"x": 208,
+		"y": 0,
+		"sliceX": 1,
+		"sliceY": 1,
+		"width": 208,
+		"height": 224,
+	},
+	"mouse": {
+		"x": 416,
+		"y": 0,
+		"sliceX": 1,
+		"sliceY": 1,
+		"width": 208,
+		"height": 224,
+	},
+	"space": {
+		"x": 624,
+		"y": 0,
+		"sliceX": 1,
+		"sliceY": 1,
+		"width": 208,
+		"height": 224,
+	},
+	"keyboard": {
+		"x": 832,
+		"y": 0,
+		"sliceX": 1,
+		"sliceY": 1,
+		"width": 208,
+		"height": 224,
+	},
+	"all": {
+		"x": 1040,
+		"y": 0,
+		"sliceX": 1,
+		"sliceY": 1,
+		"width": 208,
+		"height": 224,
+	},
+});
 
 k.loadSound("bomb-tick", "sounds/bomb/tick.ogg");
 k.loadSound("bomb-explosion", "sounds/bomb/explosion.ogg");
