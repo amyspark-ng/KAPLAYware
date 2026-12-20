@@ -1,14 +1,16 @@
-import { AreaComp, GameObj } from "kaplay";
+import { AreaComp, Comp, GameObj } from "kaplay";
 import k from "./kaplay.ts";
 import { scrollIndex } from "../microgames/src/utils.ts";
 
+interface ButtonComp extends Comp {
+	idx: number;
+	deselect: () => void;
+	select: () => void;
+	accept: () => void;
+}
+
 type MenuButton = GameObj<
-	AreaComp | {
-		idx: number;
-		deselect(): void;
-		select(): void;
-		accept(): void;
-	}
+	AreaComp | ButtonComp
 >;
 
 /**
@@ -99,6 +101,14 @@ export function createMenu(defaultIdx = 0 as number | undefined, direction: "x" 
 			idx = val;
 			if (val == undefined) return;
 			getSelected().select();
+		},
+		buttonComp(idx = 0, deselect: () => void, select: () => void, accept: () => void): ButtonComp {
+			return {
+				idx,
+				deselect,
+				select,
+				accept,
+			};
 		},
 		pushButton(button: MenuButton) {
 			buttons.push(button);

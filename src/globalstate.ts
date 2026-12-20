@@ -1,6 +1,6 @@
 import { Author } from "../microgames/src/core/types/author.ts";
 import Microgame from "../microgames/src/core/types/microgame.ts";
-import { GameSave } from "./types/gamesave.ts";
+import { getGameSave } from "./types/gamesave.ts";
 
 export const GLOBAL_STATE = {
 	/**
@@ -19,9 +19,10 @@ export const GLOBAL_STATE = {
 	 * Information about the authors
 	 */
 	authors: {} as Record<string, Author>,
-	gamesave: {
-		"stats": {},
-	} as GameSave,
+	/**
+	 * The game save
+	 */
+	gameSave: getGameSave(),
 };
 
 export default GLOBAL_STATE;

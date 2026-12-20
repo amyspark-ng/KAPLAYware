@@ -1,15 +1,16 @@
-import PKAPLAYCtx from "../microgames/src/core/types/pluggedKaplay.ts";
+import { AudioChannel } from "kaplay";
+import GLOBAL_STATE from "./globalstate.ts";
+import k from "./kaplay.ts";
 
-// TODO: figure out how to do this
-
-export function createMasterChannel(k: PKAPLAYCtx) {
-	return k.createChannel("master");
+export function createGlobalChannels() {
+	k.createChannel("music", { volume: GLOBAL_STATE.gameSave.musicVolume });
+	k.createChannel("sfx", { volume: GLOBAL_STATE.gameSave.sfxVolume });
 }
 
-export function createSFXChannel(k: PKAPLAYCtx) {
-	return k.createChannel("sfx");
+export function getMusicChannel(): AudioChannel {
+	return k.getAudioChannel("music") as AudioChannel;
 }
 
-export function createMusicChannel(k: PKAPLAYCtx) {
-	return k.createChannel("music");
+export function getSfxChannel(): AudioChannel {
+	return k.getAudioChannel("sfx") as AudioChannel;
 }

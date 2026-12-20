@@ -11,7 +11,7 @@
 	},
 	"dependencies": {
 		"@kaplayjs/crew": "^2.1.0",
-		"kaplay": "github:kaplayjs/kaplay#soundchannels",
+		"kaplay": "github:kaplayjs/kaplay#4c42af8d548a30437a8488ce8820f14b6d5e3714",
 		"qdollar-super-quick-recognizer": "^1.0.0"
 	},
 	"devDependencies": {

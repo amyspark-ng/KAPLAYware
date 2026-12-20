@@ -15,6 +15,7 @@ import { gameoverTrans } from "./transitions/gameover.ts";
 import { createPauseMenu } from "./pause.ts";
 import { Transition } from "./transitions/createTransition.ts";
 import { iconsTransition } from "../title/iconsTransition.ts";
+import { AudioChannel } from "kaplay";
 
 k.scene("game", () => {
 	k.setGravity(0);
@@ -24,6 +25,9 @@ k.scene("game", () => {
 
 	const microScene = createMicroScene(k);
 	const microAct = createMicroAct(k, microScene);
+	(microAct.channel.getChannel("sfx") as AudioChannel).volume = GLOBAL_STATE.gameSave.sfxVolume;
+	(microAct.channel.getChannel("music") as AudioChannel).volume = GLOBAL_STATE.gameSave.musicVolume;
+
 	const microDirector = createMicroDirector(k, GLOBAL_STATE.microgames, 1);
 	let currentTransition: Transition;
 
