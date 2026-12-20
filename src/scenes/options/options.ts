@@ -16,6 +16,6 @@ k.scene("options", () => {
 	]);
 
 	k.onButtonPress("return", () => {
-		k.go("menu", 1);
+		k.go("menu", 3);
 	});
 });

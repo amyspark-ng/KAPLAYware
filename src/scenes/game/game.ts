@@ -12,18 +12,19 @@ import { winTrans } from "./transitions/win.ts";
 import { loseTrans } from "./transitions/lose.ts";
 import { speedTrans } from "./transitions/speedup.ts";
 import { gameoverTrans } from "./transitions/gameover.ts";
-import { createPauseScreen } from "./pause.ts";
+import { createPauseMenu } from "./pause.ts";
 import { Transition } from "./transitions/createTransition.ts";
+import { iconsTransition } from "../title/iconsTransition.ts";
 
 k.scene("game", () => {
 	k.setGravity(0);
 	let state: GameState = "idle"; // starts at "idle", gets checked and goes to "prep"
 	let currentGame: Microgame;
+	let paused = false;
 
 	const microScene = createMicroScene(k);
 	const microAct = createMicroAct(k, microScene);
 	const microDirector = createMicroDirector(k, GLOBAL_STATE.microgames, 1);
-	const pauseScreen = createPauseScreen(microAct);
 	let currentTransition: Transition;
 
 	// TODO: add the input prompt, add keyboard
@@ -117,26 +118,52 @@ k.scene("game", () => {
 				break;
 
 			case "gameover":
-				currentTransition = gameoverTrans(microDirector, () => k.go("game"), () => k.go("menu"));
+				let transition = false;
+				currentTransition = gameoverTrans(microDirector, () => k.go("game"), () => {
+					if (transition) return;
+					transition = true;
+					iconsTransition(() => {
+						k.go("menu");
+					});
+				});
 				break;
 		}
 	}
 
 	dispatch({ type: "start" });
 
+	let pauseMenu: ReturnType<typeof createPauseMenu>;
 	k.onButtonPress("return", () => {
 		if (microDirector.lives == 0) return;
-		pauseScreen.active = !pauseScreen.active;
-		if (state == "playing") microAct.paused = pauseScreen.active;
-		else currentTransition.paused = pauseScreen.active;
+		paused = !paused;
 
-		pauseScreen.resume = () => {
-			if (state == "playing") microAct.paused = pauseScreen.active;
-			else currentTransition.paused = pauseScreen.active;
+		if (state == "playing") microAct.paused = paused;
+		else currentTransition.paused = paused;
+
+		const resume = () => {
+			k.getGameCursor().hide = currentGame.hideCursor as boolean;
+
+			// resume destroys it from the inside
+			paused = false;
+			pauseMenu.menuParent.destroy();
+			if (state == "playing") microAct.paused = paused;
+			else currentTransition.paused = paused;
 		};
 
-		pauseScreen.exit = () => {
-			k.go("menu");
-		};
+		let transition = false;
+		if (paused == true) {
+			k.getGameCursor().hide = k.getLastInputDeviceType() == "mouse";
+			pauseMenu = createPauseMenu(() => {
+				resume();
+			}, () => {
+				if (transition) return;
+				transition = true;
+				iconsTransition(() => {
+					k.go("menu", 0);
+				});
+			});
+			pauseMenu.idx = undefined;
+		}
+		else resume();
 	});
 });

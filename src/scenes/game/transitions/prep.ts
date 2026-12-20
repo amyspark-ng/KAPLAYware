@@ -48,34 +48,34 @@ export const prepTrans = (microDirector: MicroDirector, game: Microgame) => {
 			ctx.scale(2),
 		]);
 
+		const prompt = ctx.add([
+			ctx.text(game.displayName),
+			ctx.pos(ctx.center()),
+			ctx.anchor("center"),
+			ctx.scale(0),
+			ctx.timer(),
+		]);
+
+		const inputpromptBg = ctx.add([
+			ctx.sprite("inputpromptcircle"),
+			ctx.anchor("center"),
+			ctx.pos(ctx.center()),
+			ctx.scale(0),
+			ctx.timer(),
+		]);
+		inputpromptBg.add([
+			ctx.sprite(turnInputToSprite(game.input)),
+			ctx.anchor("center"),
+		]);
+
 		// and if that beat live
 		conductor.onBeat((beat) => {
-			const prompt = ctx.add([
-				ctx.text(game.displayName),
-				ctx.anchor("center"),
-				ctx.pos(ctx.center()),
-				ctx.scale(0),
-				ctx.timer(),
-			]);
-			prompt.tween(0, 2, 0.35 / ctx.speed, (p) => prompt.scale = ctx.vec2(p), ctx.easings.easeOutBack);
-			prompt.paused = true;
-
-			const inputpromptBg = ctx.add([
-				ctx.sprite("inputpromptcircle"),
-				ctx.anchor("center"),
-				ctx.pos(ctx.center()),
-				ctx.scale(0),
-				ctx.timer(),
-			]);
-			inputpromptBg.add([
-				ctx.sprite(turnInputToSprite(game.input)),
-				ctx.anchor("center"),
-			]);
-			inputpromptBg.tween(0, 1, 0.35 / ctx.speed, (p) => inputpromptBg.scale = ctx.vec2(p), ctx.easings.easeOutBack);
-			inputpromptBg.paused = true;
-
-			if (beat == 1) prompt.paused = false;
-			else if (beat == 2) inputpromptBg.paused = false;
+			if (beat == 1) {
+				ctx.tween(0, 2, 0.35 / ctx.speed, (p) => prompt.scale = ctx.vec2(p), ctx.easings.easeOutBack);
+			}
+			else if (beat == 2) {
+				ctx.tween(0, 1, 0.35 / ctx.speed, (p) => inputpromptBg.scale = ctx.vec2(p), ctx.easings.easeOutBack);
+			}
 		});
 
 		ctx.playMusic("jingle-prep", { speed: ctx.speed }).onEnd(() => {
