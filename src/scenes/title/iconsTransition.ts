@@ -78,7 +78,7 @@ export function iconsTransition(onCover = () => {}, listOfSprites: string[] = DE
 					bg.destroy();
 				});
 
-				k.wait(2, () => {
+				transParent.wait(2, () => {
 					transParent.destroy();
 				});
 			}

@@ -24,6 +24,7 @@ k.scene("game", () => {
 	let paused = false;
 
 	const microScene = createMicroScene(k);
+	// TODO: do PR on channels that makes it so you can destroy channels on scene change, add that on MicroAct?
 	const microAct = createMicroAct(k, microScene);
 	(microAct.channel.getChannel("sfx") as AudioChannel).volume = GLOBAL_STATE.gameSave.sfxVolume;
 	(microAct.channel.getChannel("music") as AudioChannel).volume = GLOBAL_STATE.gameSave.musicVolume;
@@ -31,7 +32,6 @@ k.scene("game", () => {
 	const microDirector = createMicroDirector(k, GLOBAL_STATE.microgames, 1);
 	let currentTransition: Transition;
 
-	// TODO: add the input prompt, add keyboard
 	function dispatch(event: GameEvent) {
 		state = nextState(state, event, microDirector);
 
