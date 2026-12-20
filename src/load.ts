@@ -7,6 +7,7 @@ import { Author } from "../microgames/src/core/types/author.ts";
 import { loadMicrogame, loadMicrogameIcon } from "../microgames/src/core/functions/loadMicrogame.ts";
 import { getGameKey } from "../microgames/src/utils.ts";
 import { getLoadingRoot, IS_TESTER, set_IS_TESTER } from "../microgames/src/paths.ts";
+import { DEFAULT_CREW } from "./constants.ts";
 
 // set the IS_TESTER so it loads as PROD
 set_IS_TESTER(false);
@@ -20,7 +21,7 @@ k.loadCursor("sprites/cursors.png");
 k.loadBitmapFont("happy", "fonts/happy.png", 28, 37);
 k.loadBitmapFont("happy-o", "fonts/happy-o.png", 36, 45);
 
-k.loadCrew("sprite", "heart", "@heart");
+DEFAULT_CREW.forEach((crew) => k.loadCrew("sprite", crew as any, `@${crew}`));
 
 // bomb
 k.loadSprite("bomb", "sprites/bomb/bomb.png");
@@ -39,6 +40,7 @@ k.loadSprite("bomb-cord-tip", "sprites/bomb/cord-tip.png", {
 	},
 });
 k.loadSprite("clock", "sprites/clock.png");
+k.loadSprite("logo", "sprites/logo.png");
 k.loadSprite("inputpromptcircle", "sprites/inputprompts/circle.png");
 k.loadSpriteAtlas("sprites/inputprompts/inputprompts.png", {
 	"arrowkeys": {

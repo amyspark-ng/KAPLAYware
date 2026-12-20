@@ -16,6 +16,7 @@ import { createPauseScreen } from "./pause.ts";
 import { Transition } from "./transitions/createTransition.ts";
 
 k.scene("game", () => {
+	k.setGravity(0);
 	let state: GameState = "idle"; // starts at "idle", gets checked and goes to "prep"
 	let currentGame: Microgame;
 

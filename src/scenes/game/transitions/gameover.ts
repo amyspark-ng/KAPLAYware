@@ -1,6 +1,6 @@
 import { MicroDirector } from "../../../../microgames/src/core/functions/MicroDirector.ts";
-import Microgame from "../../../../microgames/src/core/types/microgame.ts";
 import k from "../../../kaplay.ts";
+import { iconsTransition } from "../../title/iconsTransition.ts";
 import { createTransition } from "./createTransition.ts";
 
 export const gameoverTrans = (microDirector: MicroDirector, retry: () => void, exit: () => void) => {
@@ -91,7 +91,9 @@ export const gameoverTrans = (microDirector: MicroDirector, retry: () => void, e
 				retry();
 			}
 			else {
-				exit();
+				iconsTransition(() => {
+					k.go("menu");
+				});
 			}
 		});
 	})(microDirector);
