@@ -39,6 +39,7 @@ k.loadSprite("bomb-cord-tip", "sprites/bomb/cord-tip.png", {
 		},
 	},
 });
+k.loadSprite("console", "sprites/console/console.png");
 k.loadSprite("clock", "sprites/clock.png");
 k.loadSprite("logo", "sprites/logo.png");
 k.loadSprite("inputpromptcircle", "sprites/inputprompts/circle.png");

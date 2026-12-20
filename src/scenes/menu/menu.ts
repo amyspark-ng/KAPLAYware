@@ -1,10 +1,15 @@
-import { scrollIndex } from "../../../microgames/src/utils.ts";
 import { createMenu } from "../../createMenu.ts";
 import k from "../../kaplay.ts";
 import { iconsTransition } from "../title/iconsTransition.ts";
 
 k.scene("menu", (initialIdx = 0) => {
 	k.setBackground(k.mulfok.PINK);
+
+	const console = k.add([
+		k.sprite("console"),
+		k.pos(0, 100),
+	]);
+
 	function addButton(btnIdx: number, text: string, action: () => {}) {
 		const bg = k.add([
 			k.rect(400, 100, { radius: 5 }),

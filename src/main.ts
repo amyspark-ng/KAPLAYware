@@ -19,5 +19,5 @@ k.setVolume(1);
 
 k.onLoad(() => {
 	k.createCursor();
-	k.go("title");
+	k.go("game");
 });

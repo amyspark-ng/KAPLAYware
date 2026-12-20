@@ -12,6 +12,7 @@ type TransitionContext = MicrogameContext & {
 };
 
 export type Transition = {
+	readonly ctx: MicrogameContext;
 	paused: boolean;
 	onEnd(action: (ctx: TransitionContext) => void): KEventController;
 };
@@ -34,6 +35,9 @@ export function createTransition(action: (ctx: TransitionContext) => void): (mic
 		action(ctx);
 
 		return {
+			get ctx() {
+				return ctx;
+			},
 			set paused(v) {
 				microAct.paused = v;
 			},
