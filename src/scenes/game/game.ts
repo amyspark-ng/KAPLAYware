@@ -23,13 +23,22 @@ k.scene("game", () => {
 	let currentGame: Microgame;
 	let paused = false;
 
+	const SIZE_SCREEN = k.vec2(246, 185).scale(1.5);
+
 	const microScene = createMicroScene(k);
+	microScene.scale = k.vec2(SIZE_SCREEN.x / k.width(), SIZE_SCREEN.y / k.height());
+	microScene.gameBox.opacity = 0;
+
 	// TODO: do PR on channels that makes it so you can destroy channels on scene change, add that on MicroAct?
 	const microAct = createMicroAct(k, microScene);
+	microAct.root.z = 0;
+
 	(microAct.channel.getChannel("sfx") as AudioChannel).volume = GLOBAL_STATE.gameSave.sfxVolume;
 	(microAct.channel.getChannel("music") as AudioChannel).volume = GLOBAL_STATE.gameSave.musicVolume;
 
 	const microDirector = createMicroDirector(k, GLOBAL_STATE.existingMicrogames, 1);
+
+	const realityBg = k.add([k.sprite("reality"), k.z(-1), k.pos(k.center()), k.anchor("center")]);
 	let currentTransition: Transition;
 
 	function dispatch(event: GameEvent) {
@@ -52,7 +61,7 @@ k.scene("game", () => {
 				microAct.paused = true;
 
 				// create the transition
-				currentTransition = prepTrans(microDirector, currentGame);
+				currentTransition = prepTrans(microDirector, currentGame, microAct);
 				currentTransition.onEnd((ctx) => {
 					microAct.paused = false;
 					dispatch({ type: "transition_done" });
@@ -80,6 +89,7 @@ k.scene("game", () => {
 				microDirector.onFinish((result) => {
 					microAct.paused = true;
 					microAct.channel.clearAll(); // get rid of all sounds
+					realityBg.frame = k.randi(0, 5); // change background
 					dispatch({ type: "microgame_done", result });
 				});
 
@@ -88,7 +98,7 @@ k.scene("game", () => {
 			case "win":
 				microDirector.win();
 				// create the transition
-				currentTransition = winTrans(microDirector);
+				currentTransition = winTrans(microDirector, microAct);
 				currentTransition.onEnd((ctx) => {
 					microAct.paused = false;
 					ctx.destroy();

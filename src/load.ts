@@ -19,7 +19,6 @@ k.loadRoot("./"); // A good idea for Itch.io publishing later
 k.loadCursor("sprites/cursors.png");
 
 k.loadFont("happy", "fonts/Happy.ttf", {
-	outline: 5,
 	filter: "linear",
 });
 
@@ -38,6 +37,11 @@ k.loadFont("lambda", "fonts/Lambda-Regular.ttf", {
 });
 
 DEFAULT_CREW.forEach((crew) => k.loadCrew("sprite", crew as any, `@${crew}`));
+
+k.loadSprite("reality", "sprites/realitysheet.png", {
+	sliceX: 6,
+	sliceY: 1,
+});
 
 // bomb
 k.loadSprite("bomb", "sprites/bomb/bomb.png");
