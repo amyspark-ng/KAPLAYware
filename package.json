@@ -6,7 +6,7 @@
 		"dev": "node scripts/dev.js",
 		"preview": "vite preview",
 		"zip": "scripts\\zip.bat",
-		"publish": "scripts\\publish.bat",
+		"publish": "node --env-file=.env -e \"require('child_process').execSync('scripts\\\\publish.bat', { stdio: 'inherit' })\"",
 		"check": "tsc"
 	},
 	"dependencies": {

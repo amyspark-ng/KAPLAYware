@@ -18,8 +18,24 @@ k.loadRoot("./"); // A good idea for Itch.io publishing later
 // # LOADING CURSOR #
 k.loadCursor("sprites/cursors.png");
 
-k.loadBitmapFont("happy", "fonts/happy.png", 28, 37);
-k.loadBitmapFont("happy-o", "fonts/happy-o.png", 36, 45);
+k.loadFont("happy", "fonts/Happy.ttf", {
+	outline: 5,
+	filter: "linear",
+});
+
+k.loadFont("happy-o", "fonts/Happy.ttf", {
+	outline: 5,
+	filter: "linear",
+});
+
+k.loadFont("lambdao", "fonts/Lambda-Regular.ttf", {
+	outline: 5,
+	filter: "linear",
+});
+
+k.loadFont("lambda", "fonts/Lambda-Regular.ttf", {
+	filter: "linear",
+});
 
 DEFAULT_CREW.forEach((crew) => k.loadCrew("sprite", crew as any, `@${crew}`));
 

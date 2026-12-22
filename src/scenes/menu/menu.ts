@@ -60,4 +60,11 @@ k.scene("menu", (initialIdx = 0) => {
 			k.go("title");
 		});
 	});
+
+	k.add([
+		k.text(import.meta.env.VERSION, { letterSpacing: -5, size: 20 }),
+		k.anchor("right"),
+		k.pos(k.width(), k.height() - 10),
+		k.opacity(0.5),
+	]);
 });

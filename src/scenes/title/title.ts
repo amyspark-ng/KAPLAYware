@@ -1,8 +1,15 @@
 import { Color } from "kaplay";
 import k from "../../kaplay.ts";
 import { iconsTransition } from "./iconsTransition.ts";
+import GLOBAL_STATE from "../../globalstate.ts";
+import { updateGameSave } from "../../types/gamesave.ts";
 
 k.scene("title", () => {
+	if (GLOBAL_STATE.gameSave.firstTime) {
+		GLOBAL_STATE.gameSave.firstTime = false;
+		updateGameSave();
+	}
+
 	const BGs = ["#8465ec", "#873e84", "#c97373", "#5ba675"];
 	const tileSize = 90;
 	const tilesSpeed = 60; // px per second
