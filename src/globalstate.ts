@@ -1,6 +1,6 @@
 import { Author } from "../microgames/src/core/types/author.ts";
 import Microgame from "../microgames/src/core/types/microgame.ts";
-import { getGameSave } from "./types/gamesave.ts";
+import { getCurrentGameSave } from "./types/gamesave.ts";
 
 export const GLOBAL_STATE = {
 	/**
@@ -14,7 +14,7 @@ export const GLOBAL_STATE = {
 	/**
 	 * All of the games that exist, they're not necessarily loaded
 	 */
-	microgames: [] as Microgame[],
+	existingMicrogames: [] as Microgame[],
 	/**
 	 * Information about the authors
 	 */
@@ -22,7 +22,7 @@ export const GLOBAL_STATE = {
 	/**
 	 * The game save
 	 */
-	gameSave: getGameSave(),
+	gameSave: getCurrentGameSave(),
 };
 
 export default GLOBAL_STATE;

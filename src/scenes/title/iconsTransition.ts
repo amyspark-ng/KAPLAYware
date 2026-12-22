@@ -2,8 +2,15 @@ import { DEFAULT_CREW } from "../../constants.ts";
 import k from "../../kaplay.ts";
 import GLOBAL_STATE from "../../globalstate.ts";
 import { GameObj } from "kaplay";
+import { getGameKey } from "../../../microgames/src/utils.ts";
 
-export function iconsTransition(onCover = () => {}, listOfSprites: string[] = DEFAULT_CREW.map((crew) => "@" + crew)) {
+export function iconsTransition(onCover = () => {}, allowedSprites?: string[]) {
+	const UNLOCKED_ONES = [...GLOBAL_STATE.gameSave.unlockedCrew.map((crew) => "@" + crew), ...GLOBAL_STATE.gameSave.unlockedMicrogames.map((game) => `${game}-icon`)];
+	const ALL_CREW = DEFAULT_CREW.map((crew) => "@" + crew);
+	const ALL_MICROGAMES = GLOBAL_STATE.existingMicrogames.map((game) => `${getGameKey(game)}-icon`);
+	const ALL_OF_THEM = [...ALL_CREW, ...ALL_MICROGAMES];
+	if (allowedSprites == undefined) allowedSprites = [...ALL_OF_THEM];
+
 	k.setGravity(5000);
 
 	k.get("trans").forEach((t) => t.destroy());
@@ -38,7 +45,7 @@ export function iconsTransition(onCover = () => {}, listOfSprites: string[] = DE
 	const spawnTime = 1.2;
 	const total = 60;
 
-	let spriteList = [...listOfSprites];
+	let spriteList = [...allowedSprites];
 
 	let icons = [] as GameObj[];
 	let dropped = false;
@@ -88,7 +95,7 @@ export function iconsTransition(onCover = () => {}, listOfSprites: string[] = DE
 			return;
 		}
 
-		if (spriteList.length == 0) spriteList = [...listOfSprites, ...GLOBAL_STATE.loadedMicrogames.map((key) => key + "-icon")];
+		if (spriteList.length == 0) spriteList = [...allowedSprites];
 		const sprite = k.choose(spriteList);
 		spriteList.splice(spriteList.indexOf(sprite), 1);
 

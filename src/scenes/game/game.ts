@@ -29,7 +29,7 @@ k.scene("game", () => {
 	(microAct.channel.getChannel("sfx") as AudioChannel).volume = GLOBAL_STATE.gameSave.sfxVolume;
 	(microAct.channel.getChannel("music") as AudioChannel).volume = GLOBAL_STATE.gameSave.musicVolume;
 
-	const microDirector = createMicroDirector(k, GLOBAL_STATE.microgames, 1);
+	const microDirector = createMicroDirector(k, GLOBAL_STATE.existingMicrogames, 1);
 	let currentTransition: Transition;
 
 	function dispatch(event: GameEvent) {

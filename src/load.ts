@@ -139,7 +139,7 @@ await k.load((async () => {
 		}
 
 		// pushes all
-		GLOBAL_STATE.microgames.push(...foundMicrogames);
+		GLOBAL_STATE.existingMicrogames.push(...foundMicrogames);
 		// get a list of merged of all the ones that are enabled and unlocked
 
 		await Promise.all(foundMicrogames.map(async (microgame) => {
