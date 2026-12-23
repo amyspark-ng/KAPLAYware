@@ -66,7 +66,6 @@ export const winTrans = createTransition((trans, microAct: MicroAct) => {
 	);
 
 	ctx.tween(0, 1, 0.75 / ctx.speed, (p) => bg.opacity = p, ctx.easings.easeOutBack);
-	// ctx.tween(gameMicroScene.scale, newSize, 0.35 / ctx.speed, (p) => gameMicroScene.scale = p, ctx.easings.easeOutQuint);
 
 	// and if that beat live
 	ctx.playMusic("jingle-win", { speed: ctx.speed }).onEnd(() => {

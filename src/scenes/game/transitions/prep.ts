@@ -114,7 +114,9 @@ export const prepTrans = createTransition((trans, game: Microgame, microAct: Mic
 		else if (beat == 3) {
 			prompt.z += 1;
 			ctx.tween(ctx.getCamScale(), ctx.vec2(800 / SIZE_SCREEN.x, 600 / SIZE_SCREEN.y), 0.35 / ctx.speed, (p) => ctx.setCamScale(p), ctx.easings.easeOutBack);
-			ctx.tween(gameMicroScene.scale, ctx.vec2(1), 0.35 / ctx.speed, (p) => gameMicroScene.scale = p, ctx.easings.easeOutQuint);
+			ctx.tween(gameMicroScene.scale, ctx.vec2(1), 0.35 / ctx.speed, (p) => gameMicroScene.scale = p, ctx.easings.easeOutQuint).onEnd(() => {
+				gameMicroScene.scale = ctx.vec2(1);
+			});
 			ctx.wait(beatDuration / 4, () => {
 				ctx.tween(bg.opacity, 0, 0.35 / ctx.speed, (p) => bg.opacity = p, ctx.easings.easeOutQuint);
 				ctx.tween(hearts.opacity, 0, 0.35 / ctx.speed, (p) => hearts.opacity = p, ctx.easings.easeOutQuint);

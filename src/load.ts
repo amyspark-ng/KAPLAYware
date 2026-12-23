@@ -19,12 +19,12 @@ k.loadRoot("./"); // A good idea for Itch.io publishing later
 k.loadCursor("sprites/cursors.png");
 
 k.loadFont("happy", "fonts/Happy.ttf", {
-	filter: "linear",
+	filter: "nearest",
 });
 
 k.loadFont("happy-o", "fonts/Happy.ttf", {
-	outline: 5,
-	filter: "linear",
+	outline: { width: 4, color: k.mulfok.VOID_VIOLET },
+	filter: "nearest",
 });
 
 k.loadFont("lambdao", "fonts/Lambda-Regular.ttf", {

@@ -1,112 +1,109 @@
-import { MicroDirector } from "../../../../microgames/src/core/functions/MicroDirector.ts";
+import { MicroAct } from "../../../../microgames/src/core/functions/MicroAct.ts";
 import { createMenu } from "../../../createMenu.ts";
-import k from "../../../kaplay.ts";
 import { createTransition } from "./createTransition.ts";
 
-export const gameoverTrans = (microDirector: MicroDirector, retry: () => void, exit: () => void) => {
-	return createTransition((ctx) => {
-		ctx.getTreeRoot().use(ctx.opacity(0)); // background of transition microact
-		const SIZE_SCREEN = ctx.vec2(246, 148);
-		ctx.setCamScale(0.5);
+export const gameoverTrans = createTransition((trans, microAct: MicroAct, retry: () => void, exit: () => void) => {
+	const ctx = trans.ctx;
+	const SIZE_SCREEN = ctx.vec2(246, 185);
+	ctx.setCamScale(1.5);
+	microAct.microScene.scale = ctx.vec2(SIZE_SCREEN.x / ctx.width(), SIZE_SCREEN.y / ctx.height()).scale(1.5);
 
-		ctx.add([
-			ctx.sprite("console"),
-			ctx.pos(ctx.center().add(0, 468)),
-			ctx.scale(ctx.width() / SIZE_SCREEN.x, ctx.height() / SIZE_SCREEN.y),
-			ctx.anchor("center"),
-		]);
+	const bg = ctx.add([
+		// make it whole screen but scale it down and add everything to it so they're scaled to the size of the screen
+		ctx.rect(800, 600),
+		ctx.color(ctx.mulfok.VOID_PURPLE),
+		ctx.pos(),
+		ctx.anchor("topleft"),
+		ctx.opacity(1),
+		ctx.scale(SIZE_SCREEN.x / 800, SIZE_SCREEN.y / 600),
+		ctx.z(2),
+	]);
+	bg.pos.x = ctx.center().x - (bg.width * bg.scale.x) / 2;
+	bg.pos.y = ctx.center().y - (bg.height * bg.scale.y) / 2;
 
-		ctx.add([
-			ctx.sprite("clock"),
-			ctx.pos(ctx.center()),
-			ctx.anchor("center"),
-		]);
+	ctx.add([
+		ctx.sprite("console"),
+		ctx.pos(ctx.center().add(0, 112)),
+		ctx.anchor("center"),
+		ctx.opacity(1),
+		ctx.z(2),
+	]);
 
-		ctx.add([
-			ctx.text((ctx.score + 1).toString()),
-			ctx.anchor("center"),
-			ctx.pos(ctx.center().add(0, -200)),
-			ctx.scale(2),
-		]);
+	const menu = createMenu(0, "x");
 
-		const bg = ctx.add([
-			ctx.rect(ctx.width(), ctx.height()),
-			ctx.color(ctx.mulfok.VOID_VIOLET),
-			ctx.anchor("center"),
-			ctx.pos(ctx.center()),
-			k.opacity(),
-		]);
+	const paused = bg.add([
+		ctx.text("GAME OVER!"),
+		ctx.pos(ctx.center()),
+		ctx.anchor("center"),
+		ctx.scale(1.5),
+		ctx.z(3),
+	]);
 
-		const menu = createMenu(0, "x");
-
-		ctx.tween(0, 0.5, 0.1, (p) => bg.opacity = p, k.easings.easeOutQuint);
-		const paused = ctx.add([
-			k.text("GAME OVER!"),
-			k.pos(k.center()),
-			k.anchor("center"),
-			k.scale(2),
-		]);
-
-		const retryButton = ctx.add([
-			k.rect(200, 100, { radius: 4 }),
-			k.anchor("center"),
-			k.pos(k.center().add(-150, 100)),
-			k.color(k.mulfok.BLUE),
-			k.outline(4, k.mulfok.VOID_VIOLET),
-			k.area(),
-			{
-				idx: 0,
-				accept: () => {
-					retry();
-				},
-				deselect() {
-					retryButton.removeAll("outline");
-				},
-				select() {
-					retryButton.add([
-						k.rect(200, 100, { fill: false, radius: 4 }),
-						k.anchor("center"),
-						k.outline(8, k.mulfok.WHITE),
-						"outline",
-					]);
-				},
+	const retryButton = bg.add([
+		ctx.rect(200, 100, { radius: 4 }),
+		ctx.anchor("center"),
+		ctx.pos(ctx.center().add(-150, 100)),
+		ctx.color(ctx.mulfok.BLUE),
+		ctx.outline(4, ctx.mulfok.VOID_VIOLET),
+		ctx.area(),
+		ctx.z(3),
+		{
+			idx: 0,
+			accept: () => {
+				retry();
 			},
-		]);
-		retryButton.add([
-			k.text("Retry?"),
-			k.anchor("center"),
-		]);
-
-		menu.pushButton(retryButton);
-
-		const exitButton = ctx.add([
-			k.rect(200, 100, { radius: 4 }),
-			k.anchor("center"),
-			k.pos(k.center().add(150, 100)),
-			k.color(k.mulfok.RED),
-			k.outline(4, k.mulfok.VOID_VIOLET),
-			k.area(),
-			{
-				idx: 1,
-				accept: exit,
-				deselect() {
-					exitButton.removeAll("outline");
-				},
-				select() {
-					exitButton.add([
-						k.rect(200, 100, { radius: 4, fill: false }),
-						k.anchor("center"),
-						k.outline(8, k.mulfok.WHITE),
-						"outline",
-					]);
-				},
+			deselect() {
+				retryButton.removeAll("outline");
 			},
-		]);
-		exitButton.add([
-			k.text("Exit"),
-			k.anchor("center"),
-		]);
+			select() {
+				retryButton.add([
+					ctx.rect(200, 100, { fill: false, radius: 4 }),
+					ctx.anchor("center"),
+					ctx.outline(8, ctx.mulfok.WHITE),
+					ctx.z(5),
+					"outline",
+				]);
+			},
+		},
+	]);
+	retryButton.add([
+		ctx.text("Retry?"),
+		ctx.anchor("center"),
+		ctx.z(4),
+	]);
 
-		menu.pushButton(exitButton);
-	})(microDirector);
-};
+	menu.pushButton(retryButton);
+
+	const exitButton = bg.add([
+		ctx.rect(200, 100, { radius: 4 }),
+		ctx.anchor("center"),
+		ctx.pos(ctx.center().add(150, 100)),
+		ctx.color(ctx.mulfok.RED),
+		ctx.outline(4, ctx.mulfok.VOID_VIOLET),
+		ctx.area(),
+		ctx.z(3),
+		{
+			idx: 1,
+			accept: exit,
+			deselect() {
+				exitButton.removeAll("outline");
+			},
+			select() {
+				exitButton.add([
+					ctx.rect(200, 100, { radius: 4, fill: false }),
+					ctx.anchor("center"),
+					ctx.outline(8, ctx.mulfok.WHITE),
+					ctx.z(5),
+					"outline",
+				]);
+			},
+		},
+	]);
+	exitButton.add([
+		ctx.text("Exit"),
+		ctx.anchor("center"),
+		ctx.z(4),
+	]);
+
+	menu.pushButton(exitButton);
+});

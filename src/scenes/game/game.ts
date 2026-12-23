@@ -11,11 +11,11 @@ import { prepTrans } from "./transitions/prep.ts";
 import { winTrans } from "./transitions/win.ts";
 import { loseTrans } from "./transitions/lose.ts";
 import { speedTrans } from "./transitions/speedup.ts";
-import { gameoverTrans } from "./transitions/gameover.ts";
 import { createPauseMenu } from "./pause.ts";
 import { Transition } from "./transitions/createTransition.ts";
 import { iconsTransition } from "../title/iconsTransition.ts";
 import { AudioChannel } from "kaplay";
+import { gameoverTrans } from "./transitions/gameover.ts";
 
 k.scene("game", () => {
 	k.setGravity(0);
@@ -110,7 +110,7 @@ k.scene("game", () => {
 			case "lose":
 				microDirector.lose();
 				// create the transition
-				currentTransition = loseTrans(microDirector);
+				currentTransition = loseTrans(microDirector, microAct);
 				currentTransition.onEnd((ctx) => {
 					microAct.paused = false;
 					ctx.destroy();
@@ -122,7 +122,7 @@ k.scene("game", () => {
 			case "speedup":
 				microDirector.speedUp();
 
-				currentTransition = speedTrans(microDirector);
+				currentTransition = speedTrans(microDirector, microAct);
 				currentTransition.onEnd((ctx) => {
 					microAct.paused = false;
 					ctx.destroy();
@@ -133,7 +133,7 @@ k.scene("game", () => {
 
 			case "gameover":
 				let transition = false;
-				currentTransition = gameoverTrans(microDirector, () => k.go("game"), () => {
+				currentTransition = gameoverTrans(microDirector, microAct, () => k.go("game"), () => {
 					if (transition) return;
 					transition = true;
 					iconsTransition(() => {
