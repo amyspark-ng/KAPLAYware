@@ -1,9 +1,9 @@
-import { getMusicChannel, getSfxChannel } from "../../channel.ts";
-import { createMenu } from "../../createMenu.ts";
-import GLOBAL_STATE from "../../globalstate.ts";
+import { getMusicChannel, getSfxChannel } from "../../functions/createChannels.ts";
+import { createMenu } from "../../functions/createMenu.ts";
+import GLOBAL_STATE from "../../globalsState.ts";
 import k from "../../kaplay.ts";
-import { updateGameSave } from "../../types/gamesave.ts";
-import { iconsTransition } from "../title/iconsTransition.ts";
+import { updateGameSave } from "../../functions/createGameSave.ts";
+import { iconsTransition } from "../../functions/iconsTransition.ts";
 
 k.scene("options", () => {
 	k.setBackground(k.mulfok.GRAY);

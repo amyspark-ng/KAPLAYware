@@ -1,6 +1,6 @@
 import { AreaComp, Comp, GameObj } from "kaplay";
-import k from "./kaplay.ts";
-import { scrollIndex } from "../microgames/src/utils.ts";
+import k from "../kaplay.ts";
+import { scrollIndex } from "../../microgames/src/utils.ts";
 
 interface ButtonComp extends Comp {
 	idx: number;

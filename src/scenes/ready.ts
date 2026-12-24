@@ -1,6 +1,6 @@
-import GLOBAL_STATE from "../globalstate.ts";
+import GLOBAL_STATE from "../globalsState.ts";
 import k from "../kaplay.ts";
-import { iconsTransition } from "./title/iconsTransition.ts";
+import { iconsTransition } from "../functions/iconsTransition.ts";
 
 k.scene("ready", () => {
 	let transition = false;

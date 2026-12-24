@@ -1,4 +1,4 @@
-import k from "./kaplay.ts";
+import k from "../kaplay.ts";
 
 k.onLoading((progress) => {
 	k.drawRect({

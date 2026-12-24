@@ -1,4 +1,4 @@
-import GLOBAL_STATE from "../../globalstate.ts";
+import GLOBAL_STATE from "../../globalsState.ts";
 import k from "../../kaplay.ts";
 
 k.scene("magazine", () => {

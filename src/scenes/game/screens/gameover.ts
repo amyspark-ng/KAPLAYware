@@ -1,4 +1,4 @@
-import { createMenu } from "../../../createMenu.ts";
+import { createMenu } from "../../../functions/createMenu.ts";
 import { createScreen } from "./createScreen.ts";
 
 // previously named gameoverTrans which was kinda funny

@@ -1,6 +1,6 @@
-import { createMenu } from "../../createMenu.ts";
+import { createMenu } from "../../functions/createMenu.ts";
 import k from "../../kaplay.ts";
-import { iconsTransition } from "../title/iconsTransition.ts";
+import { iconsTransition } from "../../functions/iconsTransition.ts";
 
 k.scene("menu", (initialIdx = 0) => {
 	k.setBackground(k.mulfok.PINK);

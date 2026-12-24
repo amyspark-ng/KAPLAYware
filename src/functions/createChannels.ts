@@ -1,6 +1,6 @@
 import { AudioChannel } from "kaplay";
-import GLOBAL_STATE from "./globalstate.ts";
-import k from "./kaplay.ts";
+import GLOBAL_STATE from "../globalsState.ts";
+import k from "../kaplay.ts";
 
 export function createGlobalChannels() {
 	k.createChannel("music", { volume: GLOBAL_STATE.gameSave.musicVolume });

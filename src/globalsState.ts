@@ -1,12 +1,8 @@
 import { Author } from "../microgames/src/core/types/author.ts";
 import Microgame from "../microgames/src/core/types/microgame.ts";
-import { getCurrentGameSave } from "./types/gamesave.ts";
+import { getCurrentGameSave } from "./functions/createGameSave.ts";
 
 export const GLOBAL_STATE = {
-	/**
-	 * The current version of the game
-	 */
-	version: "1.0.0" as string,
 	/**
 	 * Game keys of all the microgames that are loaded
 	 */

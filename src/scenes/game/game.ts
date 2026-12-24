@@ -5,7 +5,7 @@ import createMicroDirector from "../../../microgames/src/core/functions/MicroDir
 import createMicroScene from "../../../microgames/src/core/functions/MicroScene.ts";
 import { setupExplosive } from "../../../microgames/src/core/objects/bomb.ts";
 import Microgame from "../../../microgames/src/core/types/microgame.ts";
-import GLOBAL_STATE from "../../globalstate.ts";
+import GLOBAL_STATE from "../../globalsState.ts";
 import { GameEvent, GameState, nextState } from "./state.ts";
 import { AudioChannel } from "kaplay";
 import { prepTrans } from "./screens/transitions/prep.ts";
@@ -14,7 +14,7 @@ import { winTrans } from "./screens/transitions/win.ts";
 import { loseTrans } from "./screens/transitions/lose.ts";
 import { speedTrans } from "./screens/transitions/speedup.ts";
 import { gameoverScreen } from "./screens/gameover.ts";
-import { iconsTransition } from "../title/iconsTransition.ts";
+import { iconsTransition } from "../../functions/iconsTransition.ts";
 import { createPause, pauseScreen } from "./screens/pause.ts";
 
 k.scene("game", () => {

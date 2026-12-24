@@ -5,7 +5,7 @@ import MicrogameContext from "../../../../microgames/src/core/types/MicrogameCon
 import { AudioChannel, ColorComp, GameObj, KEventController, OpacityComp, TimerController } from "kaplay";
 import createMicrogameContext from "../../../../microgames/src/core/functions/createContext.ts";
 import { MicroDirector } from "../../../../microgames/src/core/functions/MicroDirector.ts";
-import GLOBAL_STATE from "../../../globalstate.ts";
+import GLOBAL_STATE from "../../../globalsState.ts";
 import { ConductorOpt, createConductor } from "../../../../microgames/src/core/objects/conductor.ts";
 
 export type ScreenContext = MicrogameContext & {

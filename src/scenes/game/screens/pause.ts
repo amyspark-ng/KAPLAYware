@@ -1,6 +1,6 @@
 import { MicroAct } from "../../../../microgames/src/core/functions/MicroAct.ts";
 import { MicroDirector } from "../../../../microgames/src/core/functions/MicroDirector.ts";
-import { createMenu } from "../../../createMenu.ts";
+import { createMenu } from "../../../functions/createMenu.ts";
 import { createScreen, GameScreen } from "./createScreen.ts";
 
 export const pauseScreen = createScreen((ctx, resume: () => void, exit: () => void, isClosing: () => boolean) => {

@@ -1,8 +1,22 @@
-import { DEFAULT_CREW } from "../../constants.ts";
-import k from "../../kaplay.ts";
-import GLOBAL_STATE from "../../globalstate.ts";
+import k from "../kaplay.ts";
+import GLOBAL_STATE from "../globalsState.ts";
 import { GameObj } from "kaplay";
-import { getGameKey } from "../../../microgames/src/utils.ts";
+import { getGameKey } from "../../microgames/src/utils.ts";
+
+export const DEFAULT_CREW = [
+	"bean",
+	"mark",
+	"bag",
+	"kat",
+	"money_bag",
+	"sukomi",
+	"bobo",
+	"ghosty",
+	"beantle",
+	"karat",
+	"skuller",
+	"tga",
+];
 
 export function iconsTransition(onCover = () => {}, allowedSprites?: string[]) {
 	const UNLOCKED_ONES = [...GLOBAL_STATE.gameSave.unlockedCrew.map((crew) => "@" + crew), ...GLOBAL_STATE.gameSave.unlockedMicrogames.map((game) => `${game}-icon`)];
