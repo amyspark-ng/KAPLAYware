@@ -20,11 +20,13 @@ k.loadCursor("sprites/cursors.png");
 
 k.loadFont("happy", "fonts/Happy.ttf", {
 	filter: "nearest",
+	size: 37,
 });
 
 k.loadFont("happy-o", "fonts/Happy.ttf", {
 	outline: { width: 4, color: k.mulfok.VOID_VIOLET },
 	filter: "nearest",
+	size: 45,
 });
 
 k.loadFont("lambdao", "fonts/Lambda-Regular.ttf", {
