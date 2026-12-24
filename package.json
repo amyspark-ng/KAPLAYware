@@ -2,10 +2,10 @@
 	"name": "kaplayware",
 	"type": "module",
 	"scripts": {
-		"build": "vite build",
+		"build": "node scripts/build.js",
 		"dev": "node scripts/dev.js",
 		"preview": "vite preview",
-		"zip": "scripts\\zip.bat",
+		"zip": "node scripts/zip.js",
 		"publish": "node --env-file=.env -e \"require('child_process').execSync('scripts\\\\publish.bat', { stdio: 'inherit' })\"",
 		"check": "tsc"
 	},

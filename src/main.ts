@@ -25,7 +25,7 @@ k.setVolume(GLOBAL_STATE.gameSave.masterVolume);
 createGlobalChannels();
 
 k.onLoad(() => {
-	if (import.meta.env.DEV) k.go(import.meta.env.INITIAL_SCENE);
+	if (import.meta.env.DEV) k.go(import.meta.env.INITIAL_SCENE ?? "ready");
 	else k.go("ready");
 	k.createCursor();
 });

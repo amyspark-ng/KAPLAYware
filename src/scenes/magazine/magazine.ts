@@ -1,18 +1,17 @@
+import GLOBAL_STATE from "../../globalstate.ts";
 import k from "../../kaplay.ts";
 
 k.scene("magazine", () => {
 	k.setBackground(k.mulfok.VOID_VIOLET);
 
-	k.add([
-		k.text("NO MAGAZINE YET"),
-		k.pos(k.center()),
-		k.anchor("center"),
-	]);
+	let games = ``;
+
+	GLOBAL_STATE.existingMicrogames.forEach((game) => {
+		games += `${game.authorId} - ${game.id}\n`;
+	});
 
 	k.add([
-		k.text("press RETURN to go back"),
-		k.pos(k.center().add(0, 50)),
-		k.anchor("center"),
+		k.text(games, { size: 20 }),
 	]);
 
 	k.onButtonPress("return", () => {
