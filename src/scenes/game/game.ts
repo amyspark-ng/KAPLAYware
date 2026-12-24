@@ -7,15 +7,15 @@ import { setupExplosive } from "../../../microgames/src/core/objects/bomb.ts";
 import Microgame from "../../../microgames/src/core/types/microgame.ts";
 import GLOBAL_STATE from "../../globalstate.ts";
 import { GameEvent, GameState, nextState } from "./state.ts";
-import { prepTrans } from "./transitions/prep.ts";
-import { winTrans } from "./transitions/win.ts";
-import { loseTrans } from "./transitions/lose.ts";
-import { speedTrans } from "./transitions/speedup.ts";
-import { createPauseMenu } from "./pause.ts";
-import { Transition } from "./transitions/createTransition.ts";
-import { iconsTransition } from "../title/iconsTransition.ts";
 import { AudioChannel } from "kaplay";
-import { gameoverTrans } from "./transitions/gameover.ts";
+import { prepTrans } from "./screens/transitions/prep.ts";
+import { GameScreen } from "./screens/createScreen.ts";
+import { winTrans } from "./screens/transitions/win.ts";
+import { loseTrans } from "./screens/transitions/lose.ts";
+import { speedTrans } from "./screens/transitions/speedup.ts";
+import { gameoverScreen } from "./screens/gameover.ts";
+import { iconsTransition } from "../title/iconsTransition.ts";
+import { createPause, pauseScreen } from "./screens/pause.ts";
 
 k.scene("game", () => {
 	k.setGravity(0);
@@ -23,10 +23,7 @@ k.scene("game", () => {
 	let currentGame: Microgame;
 	let paused = false;
 
-	const SIZE_SCREEN = k.vec2(246, 185).scale(1.5);
-
 	const microScene = createMicroScene(k);
-	microScene.scale = k.vec2(SIZE_SCREEN.x / k.width(), SIZE_SCREEN.y / k.height());
 	microScene.gameBox.opacity = 0;
 
 	// TODO: do PR on channels that makes it so you can destroy channels on scene change, add that on MicroAct?
@@ -39,7 +36,7 @@ k.scene("game", () => {
 	const microDirector = createMicroDirector(k, GLOBAL_STATE.existingMicrogames, 1);
 
 	const realityBg = k.add([k.sprite("reality"), k.z(-1), k.pos(k.center()), k.anchor("center")]);
-	let currentTransition: Transition;
+	let currentScreen: GameScreen;
 
 	function dispatch(event: GameEvent) {
 		state = nextState(state, event, microDirector);
@@ -61,11 +58,11 @@ k.scene("game", () => {
 				microAct.paused = true;
 
 				// create the transition
-				currentTransition = prepTrans(microDirector, currentGame, microAct);
-				currentTransition.onEnd((ctx) => {
+				currentScreen = prepTrans(microAct, microDirector, currentGame);
+				currentScreen.onEnd((ctx) => {
 					microAct.paused = false;
 					dispatch({ type: "transition_done" });
-					ctx.destroy();
+					currentScreen.destroy();
 				});
 
 				break;
@@ -98,10 +95,10 @@ k.scene("game", () => {
 			case "win":
 				microDirector.win();
 				// create the transition
-				currentTransition = winTrans(microDirector, microAct);
-				currentTransition.onEnd((ctx) => {
+				currentScreen = winTrans(microAct, microDirector);
+				currentScreen.onEnd((ctx) => {
 					microAct.paused = false;
-					ctx.destroy();
+					currentScreen.destroy();
 					dispatch({ type: "transition_done" });
 				});
 
@@ -110,10 +107,10 @@ k.scene("game", () => {
 			case "lose":
 				microDirector.lose();
 				// create the transition
-				currentTransition = loseTrans(microDirector, microAct);
-				currentTransition.onEnd((ctx) => {
+				currentScreen = loseTrans(microAct, microDirector);
+				currentScreen.onEnd((ctx) => {
 					microAct.paused = false;
-					ctx.destroy();
+					currentScreen.destroy();
 					dispatch({ type: "transition_done" });
 				});
 
@@ -122,62 +119,57 @@ k.scene("game", () => {
 			case "speedup":
 				microDirector.speedUp();
 
-				currentTransition = speedTrans(microDirector, microAct);
-				currentTransition.onEnd((ctx) => {
+				currentScreen = speedTrans(microAct, microDirector);
+				currentScreen.onEnd((ctx) => {
 					microAct.paused = false;
-					ctx.destroy();
+					currentScreen.destroy();
 					dispatch({ type: "transition_done" });
 				});
 
 				break;
 
 			case "gameover":
+				function retry() {
+					k.go("game");
+				}
+
 				let transition = false;
-				currentTransition = gameoverTrans(microDirector, microAct, () => k.go("game"), () => {
+				function exit() {
 					if (transition) return;
 					transition = true;
-					iconsTransition(() => {
-						k.go("menu");
-					});
-				});
+					iconsTransition(() => k.go("title"));
+				}
+
+				currentScreen = gameoverScreen(microAct, microDirector, retry, exit);
 				break;
 		}
 	}
 
 	dispatch({ type: "start" });
 
-	let pauseMenu: ReturnType<typeof createPauseMenu>;
-	k.onButtonPress("return", () => {
-		if (microDirector.lives == 0) return;
-		paused = !paused;
-
+	const resume = () => {
+		k.getGameCursor().hide = currentGame.hideCursor as boolean;
+		paused = false;
 		if (state == "playing") microAct.paused = paused;
-		else currentTransition.paused = paused;
+	};
 
-		const resume = () => {
-			k.getGameCursor().hide = currentGame.hideCursor as boolean;
+	let transition = false;
+	const exit = () => {
+		if (transition) return;
+		transition = true;
+		iconsTransition(() => {
+			k.go("menu");
+		});
+	};
 
-			// resume destroys it from the inside
-			paused = false;
-			pauseMenu.menuParent.destroy();
-			if (state == "playing") microAct.paused = paused;
-			else currentTransition.paused = paused;
-		};
-
-		let transition = false;
-		if (paused == true) {
+	const pauseWhatever = createPause(microAct, microDirector, resume, exit);
+	k.onButtonPress("return", () => {
+		if (microDirector.lives == 0 || state != "playing") return;
+		if (pauseWhatever.isOpen) return pauseWhatever.close();
+		else {
+			pauseWhatever.open();
+			microAct.paused = true;
 			k.getGameCursor().hide = k.getLastInputDeviceType() == "mouse";
-			pauseMenu = createPauseMenu(() => {
-				resume();
-			}, () => {
-				if (transition) return;
-				transition = true;
-				iconsTransition(() => {
-					k.go("menu", 0);
-				});
-			});
-			pauseMenu.idx = undefined;
 		}
-		else resume();
 	});
 });
