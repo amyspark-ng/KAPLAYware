@@ -1,4 +1,5 @@
 import k from "./kaplay.ts";
+import "./functions/loadingScreen.ts";
 import "./scenes/ready.ts";
 import "./scenes/title/title.ts";
 import "./scenes/menu/menu.ts";

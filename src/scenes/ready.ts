@@ -38,7 +38,7 @@ k.scene("ready", () => {
 	else {
 		k.setCursor("none");
 		k.getGameCursor().followMouse = true;
-		k.tween(bg.color, k.mulfok.VOID_VIOLET, 0.35, (p) => bg.color = p, k.easings.easeOutQuint);
+		k.tween(bg.color, k.mulfok.VOID_VIOLET, 2.5, (p) => bg.color = p, k.easings.easeOutQuint);
 		text.font = "happy";
 		text.text = "PRESS to PLAY";
 
