@@ -76,9 +76,9 @@ export function iconsTransition(onCover = () => {}, allowedSprites?: string[]) {
 				for (const icon of icons) {
 					icon.asleep = false;
 					icon.isStatic = false;
-					icon.gravityScale = k.rand(0.5, 0.75);
-					icon.area.scale = k.vec2(0.25);
-					icon.area.collisionIgnore = ["icon"];
+					icon.gravityScale = k.rand(0.5, 1);
+					icon.area.scale = k.vec2(0);
+					icon.area.collisionIgnore = ["*"];
 				}
 
 				bg.fadeOut(0.25).onEnd(() => {
@@ -102,9 +102,9 @@ export function iconsTransition(onCover = () => {}, allowedSprites?: string[]) {
 		const icon = transParent.add([
 			k.sprite(sprite),
 			k.pos(k.center().x + k.rand(-300, 300), -80),
-			k.scale(3.25),
+			k.scale(icons.length < 10 || icons.length > 50 ? 3.75 : 3.65),
 			k.anchor("center"),
-			k.area({ scale: 0.5, shape: new k.Circle(k.vec2(0), 32) }),
+			k.area({ scale: icons.length < 10 ? 0.4 : 0.45, shape: new k.Circle(k.vec2(0), 32) }),
 			k.body(),
 			k.z(1),
 			k.rotate(k.rand(0, 360)),

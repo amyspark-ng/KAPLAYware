@@ -23,8 +23,8 @@ export function getNewSave(): GameSave {
 		sfxVolume: 1,
 		musicVolume: 1,
 		inputsEnabled: ["arrowkeys", "space", "arrowkeys + space", "mouse", "keyboard", "all"],
-		unlockedCrew: [],
-		unlockedMicrogames: [],
+		unlockedCrew: ["bean", "mark", "ghosty"], // TODO: do the picking of the base ones
+		unlockedMicrogames: ["amyspark-ng:swat"],
 		stats: {},
 	};
 }
